@@ -1,91 +1,68 @@
 <?php
 
 namespace Chengxinyun\api;
+
 use Chengxinyun\Core;
+
 class Recharge extends Core
 {
-
-    /**
-     * 资金账户信息列表
-     * 接口说明：薪资发放异常数据
-     */
-    public function get_account(array $data = [])
+    public function getAccount(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/recharge/getAccount', $data);
-        return $res;
+        return $this->callEndpoint('recharge.getAccount', $data);
     }
 
-    /**
-     * 获取充值二维码、银行子账户等信息
-     * 接口说明：获取资金账户信息
-     */
-    public function get_recharge(array $data = [])
+    public function get_account(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign_data['accountId'] = $data['accountId'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/recharge/getRecharge', $data);
-        return $res;
+        return $this->getAccount($data);
     }
 
-    /**
-     * 发起充值单
-     * 接口说明：发起充值单
-     */
-    public function add_recharge_order(array $data = [])
+    public function getRecharge(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign_data['merchantsAccountId'] = $data['merchantsAccountId'];
-        $sign_data['merchantsName'] = $data['merchantsName'];
-        $sign_data['merchantsAccount'] = $data['merchantsAccount'];
-        $sign_data['merchantsBank'] = $data['merchantsBank'];
-        $sign_data['rechargeAmount'] = $data['rechargeAmount'];
-        $sign_data['rechargeTime'] = $data['rechargeTime'];
-        $sign_data['rechargeVoucher'] = $data['rechargeVoucher'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/recharge/addRechargeOrder', $data);
-        return $res;
+        return $this->callEndpoint('recharge.getRecharge', $data);
     }
 
-    /**
-     * 充值结果查询
-     * 接口说明：充值结果查询
-     */
-    public function get_recharge_result(array $data = [])
+    public function get_recharge(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign_data['rechargeNumber'] = $data['rechargeNumber'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/recharge/getRechargeResult', $data);
-        return $res;
+        return $this->getRecharge($data);
     }
 
-    /**
-     * 充值列表查询
-     * 接口说明：充值结果查询
-     */
-    public function list_recharge_result(array $data = [])
+    public function addRechargeOrder(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/recharge/listRechargeResult', $data);
-        return $res;
+        return $this->callEndpoint('recharge.addRechargeOrder', $data);
+    }
+
+    public function add_recharge_order(array $data = []): array
+    {
+        return $this->addRechargeOrder($data);
+    }
+
+    public function getRechargeResult(array $data = []): array
+    {
+        return $this->callEndpoint('recharge.getRechargeResult', $data);
+    }
+
+    public function get_recharge_result(array $data = []): array
+    {
+        return $this->getRechargeResult($data);
+    }
+
+    public function listRechargeResult(array $data = []): array
+    {
+        return $this->callEndpoint('recharge.listRechargeResult', $data);
+    }
+
+    public function list_recharge_result(array $data = []): array
+    {
+        return $this->listRechargeResult($data);
+    }
+
+    public function createPaymentOrder(array $data = []): array
+    {
+        return $this->callEndpoint('recharge.createPaymentOrder', $data);
+    }
+
+    public function create_payment_order(array $data = []): array
+    {
+        return $this->createPaymentOrder($data);
     }
 }

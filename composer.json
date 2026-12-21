@@ -1,20 +1,37 @@
 {
-    "name": "deadlymous/chengxinyun",
-    "type": "library",
-    "license": "MIT",
-    "autoload": {
-        "psr-4": {
-            "Chengxinyun\\": "src/"
-        }
-    },
-    "authors": [
-        {
-            "name": "JC",
-            "email": "2632324841@qq.com"
-        }
-    ],
-    "require": {
-        "php": ">=7.2.5",
-        "guzzlehttp/guzzle": "^7.7"
+  "name": "deadlymous/chengxinyun",
+  "type": "library",
+  "bin": ["bin/chengxinyun.php"],
+  "license": "MIT",
+  "autoload": {
+    "psr-4": {
+      "Chengxinyun\\": "src/"
     }
+  },
+  "authors": [
+    {
+      "name": "JC",
+      "email": "2632324841@qq.com"
+    }
+  ],
+  "require": {
+    "php": ">=7.2.5",
+    "guzzlehttp/guzzle": "^7.9",
+    "ext-json": "*"
+  },
+  "description": "橙薪云 PHP SDK：商户、签约、费用发放、充值、开票、完税凭证及回调验签",
+  "config": {
+    "platform": {
+      "php": "7.2.5"
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "lint": "@php tests/lint.php",
+    "test": "@php tests/run.php",
+    "check": [
+      "@lint",
+      "@test"
+    ]
+  }
 }

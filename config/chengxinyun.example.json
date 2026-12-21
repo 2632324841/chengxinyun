@@ -1,0 +1,10 @@
+{
+    "secret_key": "替换为平台密钥",
+    "partner_code": "替换为平台商户号",
+    "agent_number": "替换为平台渠道号",
+    "environment": "production",
+    "base_uri": "https://www.chengxinyun.com/api",
+    "timeout": 30,
+    "connect_timeout": 10,
+    "throw_on_api_error": true
+}

@@ -1,83 +1,48 @@
 <?php
 
 namespace Chengxinyun\api;
+
 use Chengxinyun\Core;
+
 class Salary extends Core
 {
-
-    /**
-     * 创建薪资发放
-     * 接口说明：薪资发放
-     */
-    public function add(array $data = [])
+    public function add(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/cxy/salary/add', $data);
-        return $res;
+        return $this->callEndpoint('salary.add', $data);
     }
 
-    /**
-     * 薪资发放-查询详情
-     * 接口说明：创建商户
-     */
-    public function detail(array $data = [])
+    public function detail(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign_data['batchId'] = $data['batchId'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/cxy/salary/detail', $data);
-        return $res;
+        return $this->callEndpoint('salary.detail', $data);
     }
 
-    /**
-     * 薪资发放-单笔明细查询详情
-     * 接口说明：创建商户
-     */
-    public function order_dtl(array $data = [])
+    public function orderDtl(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/cxy/salary/orderDtl', $data);
-        return $res;
+        return $this->callEndpoint('salary.orderDtl', $data);
     }
 
-    /**
-     * 查询商户可用余额
-     * 接口说明：创建商户
-     */
-    public function balance(array $data = [])
+    public function order_dtl(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/cxy/salary/balance', $data);
-        return $res;
+        return $this->orderDtl($data);
     }
 
-    /**
-     * 退票-列表查询
-     * 接口说明：薪资发放异常数据
-     */
-    public function refund_list(array $data = [])
+    public function balance(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/cxy/salary/refundList', $data);
-        return $res;
+        return $this->callEndpoint('salary.balance', $data);
+    }
+
+    public function refundList(array $data = []): array
+    {
+        return $this->callEndpoint('salary.refundList', $data);
+    }
+
+    public function refund_list(array $data = []): array
+    {
+        return $this->refundList($data);
+    }
+
+    public function calculator(array $data = []): array
+    {
+        return $this->callEndpoint('salary.calculator', $data);
     }
 }

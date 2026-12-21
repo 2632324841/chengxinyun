@@ -4,47 +4,35 @@ namespace Chengxinyun\api;
 
 use Chengxinyun\Core;
 
-/**
- * Class FreelanceContract
- * @package Chengxinyun\api
- */
 class FreelanceContract extends Core
 {
-    /**
-     * 自由职业者签约
-     * 接口说明：创建自由职业者
-     *
-     * @param array $data
-     * @return array
-     * @throws \Exception
-     */
-    public function sign_contract(array $data = [])
+    public function signContract(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/cxy/freelanceContract/signContract', $data);
-        return $res;
+        return $this->callEndpoint('freelance.signContract', $data);
     }
 
-    /**
-     * 自由职业者列表
-     * 接口说明：查询商户下自由职业者信息
-     *
-     * @param array $data
-     * @return array
-     * @throws \Exception
-     */
-    public function list_info(array $data = [])
+    public function sign_contract(array $data = []): array
     {
-        $data['timestamp'] = $this->getCurrentMilliseconds();
-        $sign_data['partnerCode'] = $data['partnerCode'];
-        $sign_data['timestamp'] = $data['timestamp'];
-        $sign = $this->generateSignature($sign_data);
-        $data['sign'] = $sign;
-        $res = $this->request('POST', '/cxy/freelanceContract/listInfo', $data);
-        return $res;
+        return $this->signContract($data);
+    }
+
+    public function listInfo(array $data = []): array
+    {
+        return $this->callEndpoint('freelance.listInfo', $data);
+    }
+
+    public function list_info(array $data = []): array
+    {
+        return $this->listInfo($data);
+    }
+
+    public function signUrl(array $data = []): array
+    {
+        return $this->callEndpoint('freelance.signUrl', $data);
+    }
+
+    public function sign_url(array $data = []): array
+    {
+        return $this->signUrl($data);
     }
 }
